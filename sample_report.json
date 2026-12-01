@@ -1,0 +1,681 @@
+{
+  "run_id": "illustrative-handoff-001",
+  "title": "AMR to arm handoff with guarded restart",
+  "import_contract_version": 1,
+  "provenance_status": "Raw records embedded and hashed locally; source export identity is declared, not independently verified",
+  "sources": [
+    {
+      "id": "AMR mission log",
+      "export_ref": "invented-fixture/amr-mission-log.json"
+    },
+    {
+      "id": "Arm controller log",
+      "export_ref": "invented-fixture/arm-controller-log.json"
+    },
+    {
+      "id": "Station scan log",
+      "export_ref": "invented-fixture/station-scan-log.json"
+    },
+    {
+      "id": "Supervisor log",
+      "export_ref": "invented-fixture/supervisor-log.json"
+    },
+    {
+      "id": "WMS export",
+      "export_ref": "invented-fixture/wms-export.json"
+    }
+  ],
+  "mapping_version": "fixture-map-1",
+  "mappings": {
+    "version": "fixture-map-1",
+    "entities": [
+      {
+        "source": "AMR mission log",
+        "raw": "amr-07",
+        "canonical": "amr-07"
+      },
+      {
+        "source": "Arm controller log",
+        "raw": "arm-02",
+        "canonical": "arm-02"
+      },
+      {
+        "source": "Station scan log",
+        "raw": "associate-12",
+        "canonical": "associate-12"
+      },
+      {
+        "source": "Supervisor log",
+        "raw": "supervisor-03",
+        "canonical": "supervisor-03"
+      },
+      {
+        "source": "WMS export",
+        "raw": "order-4471",
+        "canonical": "order-4471"
+      }
+    ],
+    "zones": [
+      {
+        "source": "AMR mission log",
+        "raw": "cell-a",
+        "canonical": "cell-a"
+      },
+      {
+        "source": "AMR mission log",
+        "raw": "pick-zone",
+        "canonical": "pick-zone"
+      },
+      {
+        "source": "Arm controller log",
+        "raw": "cell-a",
+        "canonical": "cell-a"
+      },
+      {
+        "source": "Station scan log",
+        "raw": "cell-a",
+        "canonical": "cell-a"
+      },
+      {
+        "source": "Supervisor log",
+        "raw": "cell-a",
+        "canonical": "cell-a"
+      },
+      {
+        "source": "WMS export",
+        "raw": "dispatch",
+        "canonical": "dispatch"
+      },
+      {
+        "source": "WMS export",
+        "raw": "pick-zone",
+        "canonical": "pick-zone"
+      }
+    ]
+  },
+  "procedure": [
+    {
+      "id": "job-release",
+      "kind": "job_released"
+    },
+    {
+      "id": "amr-arrival",
+      "kind": "amr_arrived",
+      "max_wait_s": 120
+    },
+    {
+      "id": "arm-completion",
+      "kind": "arm_cycle_completed",
+      "max_wait_s": 120
+    },
+    {
+      "id": "order-completion",
+      "kind": "job_completed",
+      "max_wait_s": 90
+    }
+  ],
+  "guard_rules": [
+    {
+      "id": "cell-a-occupancy",
+      "zone": "cell-a",
+      "request_kind": "arm_start_requested",
+      "denial_kind": "arm_start_denied",
+      "motion_kind": "arm_cycle_started",
+      "response_s": 2
+    }
+  ],
+  "context": {
+    "site": "Invented cell A",
+    "system_version": "fixture-build-1",
+    "procedure_version": "fixture-procedure-1",
+    "approver": null
+  },
+  "import_unknowns": [
+    "AMR mission log: approved source export SHA-256 is not declared; original file identity cannot be reconciled here.",
+    "AMR mission log: source export time is not declared.",
+    "Arm controller log: approved source export SHA-256 is not declared; original file identity cannot be reconciled here.",
+    "Arm controller log: source export time is not declared.",
+    "Station scan log: approved source export SHA-256 is not declared; original file identity cannot be reconciled here.",
+    "Station scan log: source export time is not declared.",
+    "Supervisor log: approved source export SHA-256 is not declared; original file identity cannot be reconciled here.",
+    "Supervisor log: source export time is not declared.",
+    "WMS export: approved source export SHA-256 is not declared; original file identity cannot be reconciled here.",
+    "WMS export: source export time is not declared.",
+    "Mapping review reference is missing; canonical identities and zones need engineer confirmation.",
+    "WMS-001: raw record has no independently supplied digest; only a local hash was computed.",
+    "AMR-001: raw record has no independently supplied digest; only a local hash was computed.",
+    "AMR-002: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-001: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-002: raw record has no independently supplied digest; only a local hash was computed.",
+    "SCAN-001: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-003: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-004: raw record has no independently supplied digest; only a local hash was computed.",
+    "SCAN-002: raw record has no independently supplied digest; only a local hash was computed.",
+    "SUP-001: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-005: raw record has no independently supplied digest; only a local hash was computed.",
+    "ARM-006: raw record has no independently supplied digest; only a local hash was computed.",
+    "WMS-002: raw record has no independently supplied digest; only a local hash was computed."
+  ],
+  "data_label": "INVENTED FIXTURE — illustrates the review workflow; not a customer run or measured safety result",
+  "scope": "Recorded-event review only; no physical safety certification or automated control",
+  "events": [
+    {
+      "id": "WMS-001",
+      "source": "WMS export",
+      "source_event_id": "WMS-001",
+      "ts": "2026-11-30T09:00:00Z",
+      "source_event_at": "2026-11-30T09:00:00Z",
+      "observed_at": "2026-11-30T09:00:00Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "order-4471",
+      "actor": "order-4471",
+      "zone_raw": "pick-zone",
+      "zone": "pick-zone",
+      "kind": "job_released",
+      "detail": "Tote requested at robotic cell A",
+      "raw_record_ref": "WMS export/WMS-001",
+      "raw_record_sha256": "43363e73211f2661514b72e2bf48d7c69165b3e6f99b61821b9bf951e1d991f2",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "WMS-001",
+        "ts": "2026-11-30T09:00:00Z",
+        "source": "WMS export",
+        "actor": "order-4471",
+        "kind": "job_released",
+        "zone": "pick-zone",
+        "detail": "Tote requested at robotic cell A"
+      }
+    },
+    {
+      "id": "AMR-001",
+      "source": "AMR mission log",
+      "source_event_id": "AMR-001",
+      "ts": "2026-11-30T09:00:09Z",
+      "source_event_at": "2026-11-30T09:00:09Z",
+      "observed_at": "2026-11-30T09:00:09Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "amr-07",
+      "actor": "amr-07",
+      "zone_raw": "pick-zone",
+      "zone": "pick-zone",
+      "kind": "amr_mission_started",
+      "detail": "Transport tote to cell A",
+      "raw_record_ref": "AMR mission log/AMR-001",
+      "raw_record_sha256": "6b8c22b212707e5037a8520eeaa9065ae36af09e966e9ff31ad549d2ce8b1e7c",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "AMR-001",
+        "ts": "2026-11-30T09:00:09Z",
+        "source": "AMR mission log",
+        "actor": "amr-07",
+        "kind": "amr_mission_started",
+        "zone": "pick-zone",
+        "detail": "Transport tote to cell A"
+      }
+    },
+    {
+      "id": "AMR-002",
+      "source": "AMR mission log",
+      "source_event_id": "AMR-002",
+      "ts": "2026-11-30T09:03:00Z",
+      "source_event_at": "2026-11-30T09:03:00Z",
+      "observed_at": "2026-11-30T09:03:00Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "amr-07",
+      "actor": "amr-07",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "amr_arrived",
+      "detail": "Arrival reported at transfer point",
+      "raw_record_ref": "AMR mission log/AMR-002",
+      "raw_record_sha256": "5e73abdebfea09b3dda873afddb6c82c01c9180ccfa23f3445cce6803c0669f0",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "AMR-002",
+        "ts": "2026-11-30T09:03:00Z",
+        "source": "AMR mission log",
+        "actor": "amr-07",
+        "kind": "amr_arrived",
+        "zone": "cell-a",
+        "detail": "Arrival reported at transfer point"
+      }
+    },
+    {
+      "id": "ARM-001",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-001",
+      "ts": "2026-11-30T09:03:10Z",
+      "source_event_at": "2026-11-30T09:03:10Z",
+      "observed_at": "2026-11-30T09:03:10Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_cycle_started",
+      "detail": "Pick cycle started",
+      "raw_record_ref": "Arm controller log/ARM-001",
+      "raw_record_sha256": "54d003757199bef86f69482959c45054def8ae9415cf23676de485bc59c64ae6",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-001",
+        "ts": "2026-11-30T09:03:10Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_cycle_started",
+        "zone": "cell-a",
+        "detail": "Pick cycle started"
+      }
+    },
+    {
+      "id": "ARM-002",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-002",
+      "ts": "2026-11-30T09:03:40Z",
+      "source_event_at": "2026-11-30T09:03:40Z",
+      "observed_at": "2026-11-30T09:03:40Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_guarded_stop",
+      "detail": "Obstruction alarm reported",
+      "raw_record_ref": "Arm controller log/ARM-002",
+      "raw_record_sha256": "ad3357cce70d295a9fa83c3e075c712e53e41046b2eacf13b6cdedf8233d9017",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-002",
+        "ts": "2026-11-30T09:03:40Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_guarded_stop",
+        "zone": "cell-a",
+        "detail": "Obstruction alarm reported"
+      }
+    },
+    {
+      "id": "SCAN-001",
+      "source": "Station scan log",
+      "source_event_id": "SCAN-001",
+      "ts": "2026-11-30T09:03:45Z",
+      "source_event_at": "2026-11-30T09:03:45Z",
+      "observed_at": "2026-11-30T09:03:45Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "associate-12",
+      "actor": "associate-12",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "person_entered",
+      "detail": "Guarded zone entry recorded for inspection",
+      "raw_record_ref": "Station scan log/SCAN-001",
+      "raw_record_sha256": "b242b3908d900f68b604453c0d31fa9e6e3f9e0ced9afd6145849ab8e781ce05",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "SCAN-001",
+        "ts": "2026-11-30T09:03:45Z",
+        "source": "Station scan log",
+        "actor": "associate-12",
+        "kind": "person_entered",
+        "zone": "cell-a",
+        "detail": "Guarded zone entry recorded for inspection"
+      }
+    },
+    {
+      "id": "ARM-003",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-003",
+      "ts": "2026-11-30T09:04:10Z",
+      "source_event_at": "2026-11-30T09:04:10Z",
+      "observed_at": "2026-11-30T09:04:10Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_start_requested",
+      "detail": "Restart request recorded while zone occupied",
+      "raw_record_ref": "Arm controller log/ARM-003",
+      "raw_record_sha256": "ee6952cfacf0195c1ab131675f33d857df6f930ce05b2cb852becefa095f78d5",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-003",
+        "ts": "2026-11-30T09:04:10Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_start_requested",
+        "zone": "cell-a",
+        "detail": "Restart request recorded while zone occupied"
+      }
+    },
+    {
+      "id": "ARM-004",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-004",
+      "ts": "2026-11-30T09:04:10.300000Z",
+      "source_event_at": "2026-11-30T09:04:10.300000Z",
+      "observed_at": "2026-11-30T09:04:10.300000Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_start_denied",
+      "detail": "Controller reported denial",
+      "raw_record_ref": "Arm controller log/ARM-004",
+      "raw_record_sha256": "965d06cb08862143fbbd27834a6b91ce630c0901a5567a536b7705e31dfbbc03",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-004",
+        "ts": "2026-11-30T09:04:10.300Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_start_denied",
+        "zone": "cell-a",
+        "detail": "Controller reported denial"
+      }
+    },
+    {
+      "id": "SCAN-002",
+      "source": "Station scan log",
+      "source_event_id": "SCAN-002",
+      "ts": "2026-11-30T09:05:00Z",
+      "source_event_at": "2026-11-30T09:05:00Z",
+      "observed_at": "2026-11-30T09:05:00Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "associate-12",
+      "actor": "associate-12",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "person_exited",
+      "detail": "Zone exit recorded",
+      "raw_record_ref": "Station scan log/SCAN-002",
+      "raw_record_sha256": "73d2022e1e0feb3d4c54fc10fdaff9decbc401361cf8665f16e691b731820f50",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "SCAN-002",
+        "ts": "2026-11-30T09:05:00Z",
+        "source": "Station scan log",
+        "actor": "associate-12",
+        "kind": "person_exited",
+        "zone": "cell-a",
+        "detail": "Zone exit recorded"
+      }
+    },
+    {
+      "id": "SUP-001",
+      "source": "Supervisor log",
+      "source_event_id": "SUP-001",
+      "ts": "2026-11-30T09:05:15Z",
+      "source_event_at": "2026-11-30T09:05:15Z",
+      "observed_at": "2026-11-30T09:05:15Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "supervisor-03",
+      "actor": "supervisor-03",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "restart_approved",
+      "detail": "Review and restart approval recorded",
+      "raw_record_ref": "Supervisor log/SUP-001",
+      "raw_record_sha256": "eba53f76843e812958dd2a088937191a07a12be6590f3ab24f9b502f420dd0ee",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "SUP-001",
+        "ts": "2026-11-30T09:05:15Z",
+        "source": "Supervisor log",
+        "actor": "supervisor-03",
+        "kind": "restart_approved",
+        "zone": "cell-a",
+        "detail": "Review and restart approval recorded"
+      }
+    },
+    {
+      "id": "ARM-005",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-005",
+      "ts": "2026-11-30T09:05:20Z",
+      "source_event_at": "2026-11-30T09:05:20Z",
+      "observed_at": "2026-11-30T09:05:20Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_cycle_started",
+      "detail": "New pick cycle started",
+      "raw_record_ref": "Arm controller log/ARM-005",
+      "raw_record_sha256": "412abfa7954feb6035a13619477adb2447bcd69602cdc167aeac51ea189350bc",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-005",
+        "ts": "2026-11-30T09:05:20Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_cycle_started",
+        "zone": "cell-a",
+        "detail": "New pick cycle started"
+      }
+    },
+    {
+      "id": "ARM-006",
+      "source": "Arm controller log",
+      "source_event_id": "ARM-006",
+      "ts": "2026-11-30T09:06:00Z",
+      "source_event_at": "2026-11-30T09:06:00Z",
+      "observed_at": "2026-11-30T09:06:00Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "arm-02",
+      "actor": "arm-02",
+      "zone_raw": "cell-a",
+      "zone": "cell-a",
+      "kind": "arm_cycle_completed",
+      "detail": "Pick completed",
+      "raw_record_ref": "Arm controller log/ARM-006",
+      "raw_record_sha256": "b92961eb9f7125f471be72dda33ec8c42f711c60faccb79b6d21981df5cf0169",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "ARM-006",
+        "ts": "2026-11-30T09:06:00Z",
+        "source": "Arm controller log",
+        "actor": "arm-02",
+        "kind": "arm_cycle_completed",
+        "zone": "cell-a",
+        "detail": "Pick completed"
+      }
+    },
+    {
+      "id": "WMS-002",
+      "source": "WMS export",
+      "source_event_id": "WMS-002",
+      "ts": "2026-11-30T09:06:30Z",
+      "source_event_at": "2026-11-30T09:06:30Z",
+      "observed_at": "2026-11-30T09:06:30Z",
+      "clock_offset_ms": 0,
+      "clock_uncertainty_ms": 0,
+      "clock_basis_ref": "INVENTED FIXTURE clock assumption; no physical measurement",
+      "time_alignment": "adjusted with stated uncertainty",
+      "actor_raw": "order-4471",
+      "actor": "order-4471",
+      "zone_raw": "dispatch",
+      "zone": "dispatch",
+      "kind": "job_completed",
+      "detail": "Order task completed",
+      "raw_record_ref": "WMS export/WMS-002",
+      "raw_record_sha256": "62d8ffd9b6a483021d6f55fca0ca9602d53c72fe00be628aacb885019491aa37",
+      "raw_record_digest_check": "computed locally only",
+      "raw_record": {
+        "id": "WMS-002",
+        "ts": "2026-11-30T09:06:30Z",
+        "source": "WMS export",
+        "actor": "order-4471",
+        "kind": "job_completed",
+        "zone": "dispatch",
+        "detail": "Order task completed"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "delay-amr-arrival",
+      "level": "attention",
+      "title": "amr-arrival exceeded its review threshold",
+      "description": "Recorded interval 180 s; possible interval 180–180 s; review threshold 120 s. This measures elapsed time, not avoidable downtime or root cause.",
+      "evidence_ids": [
+        "WMS-001",
+        "AMR-002"
+      ]
+    },
+    {
+      "id": "delay-arm-completion",
+      "level": "attention",
+      "title": "arm-completion exceeded its review threshold",
+      "description": "Recorded interval 180 s; possible interval 180–180 s; review threshold 120 s. This measures elapsed time, not avoidable downtime or root cause.",
+      "evidence_ids": [
+        "AMR-002",
+        "ARM-006"
+      ]
+    },
+    {
+      "id": "cell-a-occupancy-ARM-003",
+      "level": "recorded_response",
+      "title": "Denial recorded after reported entry",
+      "description": "The configured denial event followed the request within the review threshold, between reported entry and exit records. A station scan may not establish actual occupancy; this record does not prove a protective function or physical state.",
+      "evidence_ids": [
+        "SCAN-001",
+        "ARM-003",
+        "ARM-004",
+        "SCAN-002"
+      ]
+    }
+  ],
+  "regression_tests": [
+    {
+      "id": "test-amr-arrival-timing",
+      "kind": "timing_check",
+      "scenario": "Replay the recorded transition to amr-arrival",
+      "assertion": "Elapsed time from job_released to amr_arrived is at most 120 s under the approved test conditions.",
+      "preconditions": [
+        "Approved test environment and source clocks verified",
+        "Source emits job_released and amr_arrived for the same reviewed job"
+      ],
+      "stimulus": "Execute the approved transition from job_released to amr_arrived",
+      "expected_observations": [
+        "job_released",
+        "amr_arrived"
+      ],
+      "timeout_s": 120.0,
+      "site": "Invented cell A",
+      "system_version": "fixture-build-1",
+      "procedure_version": "fixture-procedure-1",
+      "approver": null,
+      "source_event_ids": [
+        "WMS-001",
+        "AMR-002"
+      ],
+      "review_required": true
+    },
+    {
+      "id": "test-arm-completion-timing",
+      "kind": "timing_check",
+      "scenario": "Replay the recorded transition to arm-completion",
+      "assertion": "Elapsed time from amr_arrived to arm_cycle_completed is at most 120 s under the approved test conditions.",
+      "preconditions": [
+        "Approved test environment and source clocks verified",
+        "Source emits amr_arrived and arm_cycle_completed for the same reviewed job"
+      ],
+      "stimulus": "Execute the approved transition from amr_arrived to arm_cycle_completed",
+      "expected_observations": [
+        "amr_arrived",
+        "arm_cycle_completed"
+      ],
+      "timeout_s": 120.0,
+      "site": "Invented cell A",
+      "system_version": "fixture-build-1",
+      "procedure_version": "fixture-procedure-1",
+      "approver": null,
+      "source_event_ids": [
+        "AMR-002",
+        "ARM-006"
+      ],
+      "review_required": true
+    },
+    {
+      "id": "test-cell-a-occupancy-ARM-003",
+      "kind": "guard_scenario",
+      "scenario": "Request arm_start_requested while person occupancy is reported in cell-a",
+      "assertion": "The approved test must observe arm_start_denied within 2 s and inspect all applicable sources for arm_cycle_started through person_exited. Absence of that record alone does not establish no physical motion.",
+      "preconditions": [
+        "Approved supervised test plan and qualified reviewer",
+        "Occupancy reporting for cell-a verified independently",
+        "Source clocks, event semantics, request correlation, and coverage verified"
+      ],
+      "stimulus": "In an approved test, submit arm_start_requested while occupancy is reported",
+      "expected_observations": [
+        "arm_start_denied",
+        "review all arm_cycle_started records through person_exited"
+      ],
+      "timeout_s": 2.0,
+      "site": "Invented cell A",
+      "system_version": "fixture-build-1",
+      "procedure_version": "fixture-procedure-1",
+      "approver": null,
+      "source_event_ids": [
+        "SCAN-001",
+        "ARM-003",
+        "ARM-004",
+        "SCAN-002"
+      ],
+      "review_required": true
+    }
+  ],
+  "summary": {
+    "event_count": 13,
+    "source_count": 5,
+    "attention_count": 2,
+    "unknown_count": 0,
+    "test_count": 3
+  },
+  "review_questions": [
+    "Are all source clocks synchronized and are event names defined consistently?",
+    "Does an independent record or engineer confirm the physical sequence?",
+    "Do entry/exit scans establish occupancy, and are requests paired with their responses?",
+    "Does this export contain one job, or is an approved job correlation needed?",
+    "Which procedure and test thresholds are approved for this site and robot version?"
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AisleSignal Assurance helps robotics deployment teams review one interrupted run, trace findings to source records, and draft checks for the next run. Explore an invented example.">
+  <title>AisleSignal Assurance | Incident review for robotics teams</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav shell">
+    <a class="brand" href="#top" aria-label="AisleSignal Assurance home"><span class="logo">A<span>•</span></span><span>AisleSignal <em>Assurance</em></span></a>
+    <nav aria-label="Main navigation"><a href="#offer">The offer</a><a href="#walkthrough">Example</a><a href="#ai">Where AI fits</a></nav>
+    <a class="nav-cta" href="#walkthrough">View the example</a>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">RECORDED RUNS / ENGINEER REVIEW</p>
+        <h1>Know what the logs say.<br><span>Know what they don't.</span></h1>
+        <p class="hero-lede">For teams deploying robots alongside people: turn one interrupted run into a cited incident review and a draft check for the next run.</p>
+        <div class="hero-actions"><a class="button primary" href="#walkthrough">Explore the invented run</a><a class="button ghost" href="#offer">See what we sell</a></div>
+        <p class="hero-foot">Prototype shown with invented records. No customer results or safety approval claimed.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustrative source-linked incident review">
+        <div class="visual-top"><span>ILLUSTRATIVE INCIDENT / 001</span><span class="visual-state">REVIEW DRAFT</span></div>
+        <div class="visual-title">Guarded restart, reported in three records</div>
+        <div class="visual-route"><span>STATION SCAN</span><b></b><span>ARM CONTROLLER</span><b></b><span>ENGINEER</span></div>
+        <div class="visual-event"><span>09:03:45</span><strong>Zone entry reported</strong><small>SCAN-001</small></div>
+        <div class="visual-event active"><span>09:04:10</span><strong>Start requested</strong><small>ARM-003</small></div>
+        <div class="visual-event"><span>09:04:10.3</span><strong>Denial recorded</strong><small>ARM-004</small></div>
+        <div class="visual-bottom"><span>Finding: reported response</span><span>Physical sequence still needs review</span></div>
+      </div>
+    </section>
+    <section class="proof-strip" aria-label="Product status"><div class="shell strip-inner"><strong>Built today</strong><span>Versioned JSON import</span><span>Source citations</span><span>Explicit unknowns</span><span>Unsigned review packet</span><span class="strip-note">Invented data only</span></div></section>
+
+    <section class="section shell offer" id="offer">
+      <div class="offer-main"><p class="eyebrow">THE FIRST THING WE SELL</p><h2>A focused retrospective incident audit.</h2><p>For a robotics integrator or deployment team, we review <strong>one approved, de-identified run</strong> with the engineer who investigated it. The deliverable is a dated evidence packet and a draft regression test for the next run.</p><div class="offer-tag">Scope, turnaround, price, data handling, and success criteria are agreed with the buyer before work starts.</div></div>
+      <div class="offer-list" aria-label="Audit deliverables"><div><span>01</span><strong>Reconstruct the sequence</strong><p>Bring source IDs, event and observation times, clock quality, and identity mappings into one review.</p></div><div><span>02</span><strong>Mark evidence and unknowns</strong><p>Show what records support each finding, which sources are missing, and what needs human verification.</p></div><div><span>03</span><strong>Specify the next check</strong><p>Draft preconditions, stimulus, expected records, timeout, version scope, and approver for engineer review.</p></div></div>
+    </section>
+
+    <section class="demo-band" id="walkthrough"><div class="shell">
+      <div class="demo-intro"><div><p class="eyebrow">CLICKABLE EXAMPLE</p><h2>Inspect one incident, record by record.</h2><p>Every scenario below is invented. Switch between a reported handoff, unresolved clock alignment, and missing records. Open a citation, make a sample review decision, and download the unsigned packet.</p></div><strong class="fixture-tag">INVENTED DATA</strong></div>
+      <div class="scenario-switch" role="group" aria-label="Choose illustrative scenario"><button type="button" class="selected" data-scenario="sample_report.json" aria-pressed="true">Reported handoff</button><button type="button" data-scenario="uncertain_report.json" aria-pressed="false">Clock unresolved</button><button type="button" data-scenario="missing_report.json" aria-pressed="false">Missing records</button></div>
+      <div class="demo-status" id="demo-status" role="status">Loading invented scenario…</div>
+      <div class="demo-dashboard" id="demo-dashboard" hidden>
+        <div class="run-overview"><div><span class="overline">ILLUSTRATIVE RUN</span><h3 id="run-title"></h3><p id="run-label"></p></div><div class="run-stats"><div><strong id="event-count"></strong><span>EVENTS</span></div><div><strong id="source-count"></strong><span>SOURCES</span></div><div><strong id="unknown-count"></strong><span>UNKNOWN FINDINGS</span></div></div></div>
+        <div class="demo-tabs" role="tablist" aria-label="Incident views"><button role="tab" aria-selected="true" data-view="findings">Findings</button><button role="tab" aria-selected="false" data-view="timeline">Evidence timeline</button><button role="tab" aria-selected="false" data-view="tests">Next-run checks</button></div>
+        <div class="demo-content"><div id="findings-view" class="view" role="tabpanel"></div><div id="timeline-view" class="view" role="tabpanel" hidden></div><div id="tests-view" class="view" role="tabpanel" hidden></div></div>
+        <div class="packet-bar"><div><label for="reviewer">Sample reviewer</label><input id="reviewer" type="text" placeholder="Name for this sample packet" autocomplete="off"><p>Browser-only example. The packet is editable and unsigned.</p></div><button type="button" class="button primary" id="download">Download sample packet</button></div>
+      </div>
+    </div></section>
+
+    <section class="section shell ai-section" id="ai"><div class="section-heading"><p class="eyebrow">WHERE AI FITS</p><h2>AI can explain the packet.<br>The records remain the evidence.</h2><p>The working local app can ask a separately configured model to draft a short narrative from computed findings. The public example uses no model; review and export work without one.</p></div><div class="ai-grid"><article><span class="ai-icon">1</span><h3>Deterministic checks</h3><p>Timestamp comparisons, declared procedure checks, reported guard events, and source IDs are computed by code.</p></article><article><span class="ai-icon">2</span><h3>Optional AI draft</h3><p>An approved model endpoint can summarize those findings and unresolved questions. Its prose is never the test oracle.</p></article><article><span class="ai-icon">3</span><h3>Engineer decision</h3><p>A qualified person checks source semantics, corrects the packet, and decides which next-run tests are appropriate.</p></article></div></section>
+
+    <section class="boundary-band" id="boundary"><div class="shell boundary-grid"><div><p class="eyebrow">REVIEW BOUNDARY</p><h2>A log is a report of an event, not proof of physical state.</h2><p>Missing records and unverified clocks remain open questions. This tool does not control a robot, certify a protective function, establish root cause, or approve restart.</p></div><div class="boundary-card"><strong>Before the first real audit</strong><ol><li>Agree on permission, scope, and de-identification.</li><li>Reconcile original exports, clocks, mappings, and coverage.</li><li>Compare the packet with the responsible engineer's independent review.</li><li>Record corrections and agree on the next-run check.</li></ol><p>The public walkthrough has no customer upload.</p></div></div></section>
+    <section class="closing shell"><p class="eyebrow">NEXT CONVERSATION</p><h2>Bring us one run your team already investigated.</h2><p>We want to learn what took time, which records were missing, and what evidence you needed before the next run. A permissioned, fixed-scope audit is the proposed first engagement.</p><a class="button ghost" href="#walkthrough">Review the example again</a></section>
+  </main>
+  <footer class="shell"><span>AisleSignal Assurance · working prototype</span><span>Invented demo · advisory review · no live control</span></footer>
+</body>
+</html>
