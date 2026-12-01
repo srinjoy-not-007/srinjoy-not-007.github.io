@@ -140,6 +140,8 @@ function render() {
 async function loadScenario(filename) {
   const request = ++scenarioRequest;
   $('#demo-dashboard').setAttribute('aria-busy', 'true');
+  $('#demo-dashboard').inert = true;
+  $('#download').disabled = true;
   $('#demo-status').textContent = 'Loading invented scenario…';
   try {
     let next = scenarioDrafts.get(filename);
@@ -159,7 +161,11 @@ async function loadScenario(filename) {
     if (request !== scenarioRequest) return;
     $('#demo-status').textContent = `Could not load example: ${error.message}`; $('#demo-dashboard').hidden = true;
   } finally {
-    if (request === scenarioRequest) $('#demo-dashboard').setAttribute('aria-busy', 'false');
+    if (request === scenarioRequest) {
+      $('#demo-dashboard').setAttribute('aria-busy', 'false');
+      $('#demo-dashboard').inert = false;
+      $('#download').disabled = false;
+    }
   }
 }
 
@@ -182,10 +188,15 @@ $('.demo-tabs').addEventListener('keydown', event => {
 $('#reviewer').addEventListener('input', () => { if (report) report.review.reviewer = $('#reviewer').value.trim(); });
 
 $('#download').addEventListener('click', () => {
-  if (!report) return;
+  if (!report || $('#demo-dashboard').getAttribute('aria-busy') === 'true') return;
   report.review.reviewer = $('#reviewer').value.trim();
   const statuses = report.findings.map((finding) => report.review.decisions[finding.id]?.status || 'unreviewed');
-  report.review.status = !report.review.reviewer || statuses.includes('unreviewed') ? 'draft' : statuses.includes('needs_evidence') ? 'reviewed_with_open_evidence' : 'reviewed';
+  const attributed = report.findings.every(finding => {
+    const decision = report.review.decisions[finding.id];
+    return decision?.reviewer?.trim() && Number.isFinite(Date.parse(decision.reviewed_at));
+  });
+  report.review.status = !report.review.reviewer || !attributed || statuses.includes('unreviewed') ? 'draft' : statuses.includes('needs_evidence') ? 'reviewed_with_open_evidence' : 'reviewed';
+  $('#demo-status').textContent = report.review.status === 'draft' ? 'Exported unsigned draft. Some decisions are unreviewed or lack a named reviewer and time.' : 'Exported unsigned review packet. This is not authenticated approval.';
   report.review.exported_at = new Date().toISOString();
   report.packet_type = 'aislesignal-review-v1';
   report.demo_only = true;
