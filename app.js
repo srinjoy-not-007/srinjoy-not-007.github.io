@@ -1,6 +1,9 @@
 const $ = (selector) => document.querySelector(selector);
 let report = null;
 let activeView = 'findings';
+const scenarioDrafts = new Map();
+let scenarioRequest = 0;
+const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('motion-paused') ? 'auto' : 'smooth';
 
 function el(tag, text, className) {
   const result = document.createElement(tag);
@@ -20,8 +23,9 @@ function evidenceButtons(ids) {
       const row = document.getElementById(`event-${id}`);
       if (row) {
         row.classList.add('focused');
-        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        row.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
         row.querySelector('details')?.setAttribute('open', '');
+        row.querySelector('summary')?.focus({ preventScroll: true });
         setTimeout(() => row.classList.remove('focused'), 3500);
       }
     });
@@ -32,7 +36,11 @@ function evidenceButtons(ids) {
 
 function selectView(name) {
   activeView = name;
-  for (const tab of document.querySelectorAll('.demo-tabs button')) tab.setAttribute('aria-selected', String(tab.dataset.view === name));
+  for (const tab of document.querySelectorAll('.demo-tabs button')) {
+    const selected = tab.dataset.view === name;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  }
   for (const panel of document.querySelectorAll('.view')) panel.hidden = panel.id !== `${name}-view`;
 }
 
@@ -73,7 +81,7 @@ function renderFindings() {
     note.placeholder = 'What else must be verified?';
     note.value = report.review.decisions[finding.id]?.note || '';
     const save = () => { report.review.decisions[finding.id] = { status: status.value, note: note.value.trim(), reviewer: $('#reviewer').value.trim() || null, reviewed_at: new Date().toISOString() }; };
-    status.addEventListener('change', save); note.addEventListener('change', save);
+    status.addEventListener('change', save); note.addEventListener('input', save);
     statusLabel.append(status); noteLabel.append(note); card.append(statusLabel, noteLabel); list.append(card);
   }
   view.replaceChildren(...(unknowns() ? [unknowns(), list] : [list]));
@@ -130,16 +138,29 @@ function render() {
 }
 
 async function loadScenario(filename) {
+  const request = ++scenarioRequest;
+  $('#demo-dashboard').setAttribute('aria-busy', 'true');
   $('#demo-status').textContent = 'Loading invented scenario…';
   try {
-    const response = await fetch(`./${filename}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Scenario unavailable (${response.status})`);
-    report = await response.json();
-    if (!report.data_label?.includes('INVENTED')) throw new Error('Scenario lacks the invented-data label');
-    report.review = { reviewer: '', decisions: {}, status: 'draft' };
+    let next = scenarioDrafts.get(filename);
+    if (!next) {
+      const response = await fetch(`./${filename}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Scenario unavailable (${response.status})`);
+      next = await response.json();
+      if (!next.data_label?.includes('INVENTED')) throw new Error('Scenario lacks the invented-data label');
+      next.review = { reviewer: '', decisions: {}, status: 'draft' };
+    }
+    if (request !== scenarioRequest) return;
+    scenarioDrafts.set(filename, next);
+    report = next;
     render();
     $('#demo-status').textContent = '';
-  } catch (error) { $('#demo-status').textContent = `Could not load example: ${error.message}`; $('#demo-dashboard').hidden = true; }
+  } catch (error) {
+    if (request !== scenarioRequest) return;
+    $('#demo-status').textContent = `Could not load example: ${error.message}`; $('#demo-dashboard').hidden = true;
+  } finally {
+    if (request === scenarioRequest) $('#demo-dashboard').setAttribute('aria-busy', 'false');
+  }
 }
 
 for (const button of document.querySelectorAll('.scenario-switch button')) button.addEventListener('click', () => {
@@ -150,6 +171,15 @@ for (const button of document.querySelectorAll('.scenario-switch button')) butto
   activeView = 'findings'; loadScenario(button.dataset.scenario);
 });
 for (const tab of document.querySelectorAll('.demo-tabs button')) tab.addEventListener('click', () => selectView(tab.dataset.view));
+$('.demo-tabs').addEventListener('keydown', event => {
+  const tabs = [...document.querySelectorAll('.demo-tabs button')];
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  selectView(tabs[next].dataset.view); tabs[next].focus();
+});
+$('#reviewer').addEventListener('input', () => { if (report) report.review.reviewer = $('#reviewer').value.trim(); });
 
 $('#download').addEventListener('click', () => {
   if (!report) return;
